@@ -1,6 +1,6 @@
 ---
 name: prompt-craft
-description: "任何「把想画的东西写成提示词」的任务都从这里进：先定七维（瞬间→明度→光→空间→色彩→材质→收尾），再按目标模型翻译成可编译的写法，最后过十三道自检。完整包含九期进阶工程：先验解绑、大动态格斗、双人战术对峙、介质与物理光学、战损物理与机能装束、双色温分裂、21:9与极端机位、多格漫画分镜、无人空景与尺度标定。另含 MOSS 分格页引擎（页面 JSON、bbox 分格、角色卡 base+variants、跨页一致性校验、13,488 条 R18 语料与 scene-roll 一键编排）。当用户要写/改/升级图像提示词（MOSS / Anima / NAI / Krea 2 / Midjourney / SD / Flux / 即梦 / 可灵），说「这张图好单调/平庸/AI 味/没设计感」，问审美提升、构图、打光、配色、氛围、电影感、摄影感，贴参考图要「学这个风格」「复刻这张」，或贴回出图说「不对/不像/机位错了」时加载。核心原则：先测再写、写完自检、出图验收，规则是诊断工具不是模板。"
+description: "任何「把想画的东西写成提示词」的任务都从这里进：先定七维（瞬间→明度→光→空间→色彩→材质→收尾），再按目标模型翻译成可编译的写法，最后过十四道自检。完整包含九期进阶工程：先验解绑、大动态格斗、双人战术对峙、介质与物理光学、战损物理与机能装束、双色温分裂、21:9与极端机位、多格漫画分镜、无人空景与尺度标定。另含 MOSS 分格页引擎（页面 JSON、bbox 分格、角色卡 base+variants、跨页一致性校验、13,488 条 R18 语料与 scene-roll 一键编排）。当用户要写/改/升级图像提示词（MOSS / Anima / NAI / Krea 2 / Midjourney / SD / Flux / 即梦 / 可灵），说「这张图好单调/平庸/AI 味/没设计感」，问审美提升、平面设计、海报版式、字体层级、构图、打光、配色、氛围、电影感、摄影感，贴参考图要「学这个风格」「复刻这张」，或贴回出图说「不对/不像/机位错了」时加载。核心原则：先测再写、写完自检、出图验收，规则是诊断工具不是模板。"
 ---
 
 # 提示词工坊（prompt-craft）
@@ -20,11 +20,12 @@ description: "任何「把想画的东西写成提示词」的任务都从这里
 | 有草稿，想变好看 | 本文档「七维决策」第 1–7 节 |
 | 不知道用什么调子 | `references/style-heads.md`（12 个主头 + 6 层质感） |
 | 有感觉但叫不出题材名（图形海报感／巨物／平面设计混插画…） | `references/genres.md`（题材卡：识别特征 · 视觉骨架 · 写法要点 · 失败模式） |
+| **做平面设计、海报排版、字体层级、高密度拼贴反推或视觉降噪** | **`references/graphic-design.md`**（空间主旨 · 字体光学对齐 · 统一结构油墨 · 四层媒介反差 · 框数甜点区 80–95／硬上限 110） |
 | 不知道写多长 | `references/word-budget.md`（三档预算 + 八段切分 + 删减顺序） |
 | 想控制大小/比例 | `references/moss-rules.md`（尺寸四把尺 + G46/G54/G64） |
 | 出图不对 | `references/symptoms.md`（症状 → 改哪句 → 对应规则） |
 | 贴了参考图要复刻／反推 | **`references/reverse-engineer.md`**（先量再写 · **默认出 Layout** · 看画五问 · 色号不是色名 · 返图差值改哪句） |
-| 复刻时要换固定 IP 角色／高难特种构图（悬空、UI、多格群像、混媒介、水中仰浮） | **`references/reverse-patterns.md`**（角色识别度分级 · 清理替换 · 五类易退化构图，逐条标证据等级） |
+| 复刻时要换固定 IP 角色／高难特种构图（悬空、UI、多格群像、混媒介、水中仰浮、倒挂/下腰、强透视错位） | **`references/reverse-patterns.md`**（角色识别度分级 · 清理替换 · 七类易退化构图，逐条标证据等级） |
 | 想知道某条规则凭什么 | `references/casebook.md`（G1–G98 全部实测证据） |
 | 想看还有什么题材没测过 | `references/gap-audit.md`（已验证 / 判死 / 不做） |
 | 出现光环/抓杯/头纱等先验污染 | `references/decoupling.md`（先验解绑与负向阻断协议） |
@@ -51,7 +52,7 @@ description: "任何「把想画的东西写成提示词」的任务都从这里
 | `00–10` | entry.md 的起草槽位与闸门 | `references/entry.md` |
 | `G1–G98` | 一张图的世界逻辑（实测证据编号） | 索引 `moss-rules.md`，证据 `casebook.md` |
 | `P1–P9` | 一类题材的工程做法（九期进阶） | 九篇独立文档，入口见 `symptoms.md` 顶部 |
-| `关 1–13` | lint.py 交付前十三道自检关（关 13 为美学质感与反八股巡检，全部 WARN） | `scripts/lint.py` |
+| `关 1–14` | lint.py 交付前十四道自检关（关 13 美学反八股，关 14 平面排版与解剖硬拦截，均 WARN） | `scripts/lint.py` |
 | `附录 A–I` | 九个审美专题，已独立成篇 | `references/aesthetic/` 下九个文件（a–i 开头） |
 
 > P 与 G 不互斥：先用 P 选对题材做法，再用 G 检查这张图的世界逻辑。
@@ -126,7 +127,16 @@ description: "任何「把想画的东西写成提示词」的任务都从这里
 | 提示词很长 | 人物被画大 1.3–2.9 倍 | 字数就是尺寸主因：**character 块** 200–320 词，整份 caption 按 `references/word-budget.md` 三档 | G64 |
 | 写「一个人走进来」这种名词组 | 先排人再上色，脸全清楚 | 要无脸就写「背对我们」 | G63 |
 | 想让图「不像 AI」而加网点/像素 | 完全出不来 | 细小重复单元是死角（G97）；能活的是错位套印、线稿排线 | G96/G97 |
-| 两个角色靠得近 | 两个头叠成一块 | 两个 bbox 上边差 ≥画高 8% + 明写空气间隙 | G93 |
+| 只写「倒挂 / 下腰」这类姿势名，或强写看镜头 | 正侧混拼、左右镜像、脖子被拧 180° | 写死视角 + 头手与腿脚的左右落点 + 胸腹朝向（`reverse-patterns.md` 配方 6） | 实测 |
+| 同框双胞胎 / 配饰雷同 / 共享道具各写一遍 | 跨框串脸串光环；两球变四球 | 避开雷同组合；道具只归前景持物者或单独一框（配方 6–7） | 实测 |
+| 强透视借位只写意境、不锁 2D 接触点 | 两框脱节、左右镜像 | 两框接触处搭边重叠 + 写明画面接触点与左右站位（配方 7） | 实测 |
+| 海报漏四角微文案 / 大小字并框 / 只写单手 | 版面发空、大字丢笔、另一只手被吞 | 四角元素逐块拆框；不同字号各一框；双肩双手写全（§一.2、配方 6） | 实测 |
+| 近景手部不点名五指；中远景小手逐根点名 | 近景出四指；中远景撑成怪爪 | 近景写全五指；中远景只写 `natural relaxed hand`（配方 6） | 实测 |
+| 复刻胶片光影只写 `anime illustration` + `volumetric beam` | 退回平涂赛璐璐，光斑变碎玻璃 | 换胶片光学词（`Pro-Mist diffusion` / `dappled light spots`），空间写 `tight cramped enclosed corner`（配方 8） | 实测 |
+| 颗粒写在句尾 / 不分景深 / 树叶写 `broad leaves` | 颗粒消失；该实的虚了；叶子变芭蕉 | 颗粒前置到 summary 开头；按原图写 f/1.4 或 28mm；叶型写具体（配方 8） | 实测 |
+| 换装＋中远景只写角色名与 `subtle halo`；阴雨天写 `bright pale` | 头饰光环被先验吞掉；画面洗成惨白 | 明写标志性头饰与发光光环；阴雨天用 `muted slate-teal overcast`（配方 8） | 实测 |
+| 街景 / 桥洞只挪人物、不写消失点 | 背景被拉成对称居中的 V 字 | 写明消失点偏哪侧、斜向角度、左右建筑截然不同（配方 8） | 实测 |
+| 实拍美食插人 / 多格漫画 / 贴镜头介质 / 水洼倒影 | 贴纸感、跨格漂移、介质发假 | 四类各有已验证骨架（配方 9） | 实测 |
 
 ---
 
@@ -164,7 +174,8 @@ description: "任何「把想画的东西写成提示词」的任务都从这里
 
 ```
 python scripts/probe.py IMG                     # 出图后测：明度五档/近白面积/饱和方向
-python scripts/lint.py DRAFT.json [--swap]      # 草稿十三道关（固定 IP 角色复刻加 --swap 降噪）
+python scripts/design_scan.py REF.png           # 反推前测：与 probe 同口径数值 + 色带 / 12×6 热力锚点 / 五等分明度
+python scripts/lint.py DRAFT.json [--swap]      # 草稿十四道关（固定 IP 角色复刻加 --swap 降噪）
 python scripts/align_bboxes.py dims REF.png           # 按原图比例自动算 16 倍数高分辨率
 python scripts/align_bboxes.py grid REF.png -o G.png  # 反推前铺 10% 网格精确读框
 python scripts/align_bboxes.py verify DRAFT.json --ref REF.png --out-draft D_aligned.json --out-overlay L.png --extract-palette  # 16px 吸附 + 背景到前景排序 + 主色采样 + 叠框核验
@@ -201,7 +212,7 @@ python scripts/corpus.py --find 侧光             # 看一万条真提示词里
 | 你在哪写 | 用哪一半 | 不用管哪一半 |
 |---|---|---|
 | 网页端手写（Gemini / ChatGPT / 即梦 / 可灵），或任何非 MOSS 的模型 | 七维决策 · `eye.md` · `composition.md` · `entry.md` 八槽 · `reverse-engineer.md` 反推 · `crop.py` / `look.py` / `probe.py` | `lint.py` · `compile_prompt.py` · `moss-rules.md` 的尺寸与 bbox 硬口径 |
-| MOSS（本机生图 / 这个技能原始的目标模型） | 以上全部，再叠 `moss-rules.md` + 十三道关 | — |
+| MOSS（本机生图 / 这个技能原始的目标模型） | 以上全部，再叠 `moss-rules.md` + 十四道关 | — |
 
 前一半是**画面**的知识（哪里亮、谁挡谁、色占多少），换模型只改语法不改内容；后一半是**某一台机器的脾气**（单向注意力、bbox 放大倍数、零质量词），换机器就得重新标定。
 

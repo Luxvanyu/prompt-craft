@@ -30,7 +30,8 @@
 │   ├── style-heads.md               12 个风格主头 + 6 层质感 + 互斥纪律
 │   ├── genres.md                    题材卡：只收多张样本互相印证的（现 G-01 图形海报式插画）；单张参考图走反推
 │   ├── reverse-engineer.md          反推流程（参考图 → 提示词：先量再写、默认出 Layout、色号不是色名、返图差值改哪句）
-│   ├── reverse-patterns.md          换角色与易退化构图（角色识别度 / 清理替换 / 五类配方，逐条标证据等级）
+│   ├── reverse-patterns.md          换角色与易退化构图（角色识别度 / 清理替换 / 九类配方，逐条标证据等级）
+│   ├── graphic-design.md            平面设计与海报版式（空间主旨 / 字体层级 / 色彩角色 / 统一结构油墨 / 反公式化五骨）
 │   ├── word-budget.md               字数预算（450–1100 词三档怎么切、超了按什么顺序删）
 │   ├── composition.md               景别 8 级 / 视角 5 种 / 构图 9 种 / 改构图症状表
 │   ├── symptoms.md                  症状 → 改哪句 → 规则编号（出图不对时看这个）
@@ -54,7 +55,8 @@
     ├── crop.py                      切块看图：九宫格 + 指定局部，放大到可辨认尺寸（反推第一步）
     ├── look.py                      第二双眼睛：图 + 二十问发给视觉更强的模型，换回可核对答案与 UNCLEAR
     ├── probe.py                     测一张图：mean/dark/mid/nw/p1/p99/sat/lit/shadow/soft/strong/flat + 6×6 网格
-    ├── lint.py                      草稿十三道关工业级自检（含先验解绑、动作解剖闭环、双人防串色、美学质感巡检）
+    ├── design_scan.py               反推前测：与 probe 同口径的数值 + 色带 / 12×6 热力锚点 / 五等分明度
+    ├── lint.py                      草稿十四道关自检（先验解绑 / 动作解剖 / 双人防串色 / 美学质感 / 平面排版）
     ├── align_bboxes.py              Layout 框对齐：算 16 倍数分辨率 / 铺网格读框 / 16px 吸附 + 层级排序 + 主色采样 + 叠框
     ├── preview.py                   把草稿的 bbox 画出来看
     ├── compile_prompt.py            草稿 → MOSS 官方编译格式（abs+xyxy → abs_centralized+yxyx）
@@ -78,7 +80,7 @@
 # ① 起草：按 entry.md 的 00–10 填槽位，产出 draft.json
 # ② 看布局：bbox 画出来，检查人物有没有压中线、有没有超出画框
 python scripts/preview.py draft.json --out layout.png
-# ③ 自检：十三道关，退出码 1 = 有 FAIL
+# ③ 自检：十四道关，退出码 1 = 有 FAIL
 python scripts/lint.py draft.json
 # ④ 编译成 MOSS 官方格式
 python scripts/compile_prompt.py draft.json --output out.txt
@@ -160,7 +162,23 @@ python scripts/probe.py IMG --patch "0.1,0.2,0.3,0.4@左墙"
 
 输出：`mean med dark mid bright nw p1 p99 rgb sat lit shadow soft strong flat`、6×6 明度网格、16×11 色块十六进制。
 
-### lint.py — 十三道关
+### design_scan.py — 反推前测（与 probe 同口径）
+
+```bash
+python scripts/design_scan.py REF.png
+python scripts/design_scan.py REF.png --json      # 给 verify.py 当参考基线
+```
+
+输出的 `mean / med / dark / mid / bright / nw / p1 / p99 / sat / lit / shadow / soft / strong / flat`
+与 `probe.py` 逐位相同（同式重算），所以「参考图 → 出图」两侧可以逐项相减。在此之上多给三样：
+
+- **五等分明度** L0–L4（等分阈值 `.20/.40/.60/.80`）：只看分布形状，**不要**和 `dark/mid/bright` 混比，两把尺不同；
+- **空间色带**：左/中/右与上/中/下六段的色相角 + 有彩占比；近单色或六段同色相时会直接说明「不提供分区信息」；
+- **12×6 热力锚点**：最抢眼 5 块与最平 3 块，分数归一到 0–100，只用于本图内部排序，跨图不可比。
+
+目标分辨率由 `align_bboxes.py` 的 `dims_for_ratio` 现算，与 `align_bboxes.py dims` 同一个数，不另立标准。
+
+### lint.py — 十四道关
 
 ```bash
 python scripts/lint.py draft.json

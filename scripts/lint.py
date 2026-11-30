@@ -5,7 +5,7 @@
 用法:
     python lint.py <草稿.json> [--ref 参考图] [--strict] [--swap]
 
-十三道关:
+十四道关:
     关 1  结构       width/height 16 倍数、bbox 在画布内、label 合法、text item 带 text
     关 2  数值       提示词里声明的明度/比例 与 参考图实测 是否一致
     关 3  矛盾       明度词冲突、饱和方向冲突、机位词互斥、强触发 tag 组合
@@ -21,6 +21,9 @@
     关 12 动作与解剖 动作双手解剖闭环、透视安全笼、双人对峙四手全清点与特征防火墙
     关 13 美学质感   微动作 + 生活物证、光比衰减层次、实体高光锚点
                      （只对带人物或纯 caption 草稿生效；全部为 WARN，不拦交付）
+    关 14 平面排版   英文单词塞进窄竖框、one hand/the other 未绑左右肩、
+                     框数超出甜点区、居中人物+顶底横标的公式化海报
+                     （全部为 WARN，不拦交付）
 
 选项:
     --ref 参考图.png      对参考图实测值做关 2 / 关 4 对照
@@ -792,6 +795,7 @@ def lint(draft, ref=None, intents=()):
         add(13, WARN, '缺少落在具体材质（金属/水珠/玻璃/饰品）上的高光锚点描述',
             '点名全图最亮的一处高光落在什么具体材质物件上，把明度上限锚定住')
 
+    gate14(draft, add)
     return res
 
 
@@ -834,6 +838,62 @@ def gate9(txt, summary, add):
                 '最亮处要写成有颜色的东西（ochre laminate / yellow-green paint），否则模型把它画成白')
 
 
+
+def gate14(draft, add):
+    """关 14：平面排版与解剖硬拦截（英文窄竖框断词 / 模糊双臂防三手 / 拼贴过拆 / 公式化居中海报）"""
+    items = draft.get('items', [])
+    W = float(draft.get('width') or 1024)
+    H = float(draft.get('height') or 1024)
+    n_items = len(items)
+    if n_items > 110:
+        add(14, WARN, 'items 总数 %d，已过 110 的硬上限（甜点区 80–95）' % n_items,
+            '同一视觉原子（人物+翅膀、单支完整箭头、完整弹窗）合回单框，先降到 95 框以内再看还缺什么')
+    elif n_items > 95:
+        add(14, WARN, 'items 总数 %d，出了 80–95 的甜点区（110 是硬上限，过了必然拆坏原子图形）' % n_items,
+            '同一视觉原子（人物+翅膀、单支完整箭头、完整弹窗）合回单框，降到 95 框以内')
+    text_items = [it for it in items if it.get('label') == 'text']
+    char_items = [it for it in items if it.get('label') == 'character']
+    has_top_bar = False
+    has_bot_bar = False
+    for idx, it in enumerate(items):
+        lbl = it.get('label')
+        cap = (it.get('caption') or '')
+        low = cap.lower()
+        bb = it.get('bbox') or []
+        if lbl == 'text' and len(bb) == 4:
+            bw = max(1.0, abs(bb[2] - bb[0]))
+            bh = max(1.0, abs(bb[3] - bb[1]))
+            tstr = (it.get('text') or '').strip()
+            # 14a: single ASCII word >= 4 chars squeezed into tall narrow vertical box
+            if tstr.isascii() and ' ' not in tstr and sum(c.isalpha() for c in tstr) >= 4 and (bh / bw > 1.6):
+                if not any(k in low for k in ('rotated 90', 'sideways', 'vertical', 'running along')):
+                    add(14, WARN, 'item %d 英文单词 "%s" 塞入窄竖框（高宽比 %.1f），极易断词吞字母（如 AUT/MN）' % (idx, tstr, bh / bw),
+                        '英文主标改用横向框或明确写 rotated 90-degree vertical；窄竖框留给短词或中文大字')
+            cy = (bb[1] + bb[3]) / 2.0 / H
+            if cy < 0.22 and bw / W > 0.45:
+                has_top_bar = True
+            if cy > 0.80 and bw / W > 0.45:
+                has_bot_bar = True
+        if lbl == 'character':
+            # 14b: 只写 one hand / the other hand、又没绑左右时才会响。
+            # 绑定的写法认三种：left/right arm、left/right hand、viewer's left/right。
+            has_one = any(k in low for k in ('one hand', 'the other hand', 'other arm', 'the other arm'))
+            bound = ((('left arm' in low or 'left hand' in low or 'her left' in low)
+                      and ('right arm' in low or 'right hand' in low or 'her right' in low))
+                     or ("viewer's left" in low and "viewer's right" in low))
+            if has_one and not bound:
+                add(14, WARN, 'item %d 人物双臂只写了 one hand / the other，未绑定左右肩路径，极易在胸口多长第三只手' % idx,
+                    "显式写死 right arm (viewer's left) 与 left arm (viewer's right) 各自的屈肘与手部落点")
+    # 14d: formulaic centered-character + top-bar + bottom-bar poster check
+    if len(text_items) >= 3 and len(char_items) == 1 and has_top_bar and has_bot_bar:
+        bb = char_items[0].get('bbox') or []
+        if len(bb) == 4:
+            cx = (bb[0] + bb[2]) / 2.0 / W
+            if 0.44 <= cx <= 0.56:
+                add(14, WARN, '海报骨架疑似公式化（人物中心 X=%.2f 正居中 + 顶横标 + 底横标）' % cx,
+                    '如非刻意居中，可切换「反公式化五骨」：三分之一偏置大字柱 / 边缘大裁切 / 35°对角线 / 小主体×巨排版 / 左下移位标题')
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'):
         print(__doc__)
@@ -864,9 +924,9 @@ def main():
 
     gate_name = {1: '结构', 2: '数值', 3: '矛盾', 4: '覆盖', 5: '禁用', 6: '机位', 7: '世界逻辑',
                  8: '曝光', 9: '色彩落点', 10: '构图落位', 11: '先验解绑',
-                 12: '动作与解剖锁定', 13: '美学质感与反八股'}
+                 12: '动作与解剖锁定', 13: '美学质感与反八股', 14: '平面排版与解剖硬拦截'}
     nfail = 0
-    for g in range(1, 14):
+    for g in range(1, 15):
         rows = [r for r in res if r[0] == g]
         if not rows:
             print('关 %d %s：通过' % (g, gate_name[g]))

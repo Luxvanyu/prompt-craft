@@ -8,7 +8,7 @@
 
 1. 读 `references/entry.md`，按「00 三问 → 01–08 八槽 → 09/10 两道闸」填完 → 得到一份 `draft.json`
 2. `python scripts/preview.py draft.json --out layout.png` → 看人物有没有压中线
-3. `python scripts/lint.py draft.json` → 十三道关，退出码 1 就是有 FAIL
+3. `python scripts/lint.py draft.json` → 十四道关，退出码 1 就是有 FAIL
 4. 编译出图
 5. 出图不对：`probe.py` 量数值 → `references/symptoms.md` 找症状 → 只改那一句
 
@@ -45,7 +45,7 @@
 ## 打包内容
 
 ```
-SKILL.md                  入口（七维决策 + 反默认 + 模型翻译 + 十三道自检）
+SKILL.md                  入口（七维决策 + 反默认 + 模型翻译 + 十四道自检）
 references/eye.md         动笔之前那五分钟：找不对劲的地方 / 感受翻成物理量 / 只偷一件 / 什么时候停
 references/entry.md       从零起草（推荐入口，八槽 + 三问 + 两闸）
 references/aesthetic.md   审美内核正文（为什么不好看 + 七维哲学层）
@@ -53,7 +53,8 @@ references/aesthetic/     附录 A–I 九篇（明度/构图/色彩/材质/瞬�
 references/style-heads.md 12 个风格主头 + 6 层质感
 references/genres.md 题材卡（识别特征 / 视觉骨架 / 写法要点 / 失败模式；一张卡一个题材，标证据等级）
 references/reverse-engineer.md 反推流程（从参考图回到提示词：四条纪律 / 看画五问 / 先跑三个数 / 分层且默认出 Layout / 色号不是色名 / 七维翻译 / 三处锚 / 返图差值→改哪句 / 完整记录）
-references/reverse-patterns.md 换角色与特殊构图（角色识别度分级 / 清理替换 / 五类易退化构图，逐条标证据等级）
+references/reverse-patterns.md 换角色与特殊构图（角色识别度分级 / 清理替换 / 九类配方，逐条标证据等级）
+references/graphic-design.md 平面设计与海报版式（空间主旨 / 字体层级 / 色彩角色 / 统一结构油墨 / 反公式化五骨）
 references/word-budget.md 字数预算
 references/composition.md 景别 / 视角 / 构图
 references/symptoms.md    症状 → 改哪句
@@ -76,7 +77,8 @@ references/moss-pages.md                MOSS 分格页版面引擎（页面 JSON
 scripts/crop.py           切块看图（九宫格 + 指定局部，放大到可辨认尺寸）
 scripts/look.py           第二双眼睛（图 + 二十问发给视觉更强的模型，换回可核对答案）
 scripts/probe.py          单张实测
-scripts/lint.py           十三道关自检
+scripts/design_scan.py    反推前测（与 probe 同口径的数值 + 色带 / 12×6 热力锚点 / 五等分明度；目标尺寸与 align_bboxes 同源）
+scripts/lint.py           十四道关自检
 scripts/align_bboxes.py   Layout 框对齐（算 16 倍数分辨率 / 铺网格读框 / 16px 吸附 + 背景到前景排序 + 主色采样 + 叠框）
 scripts/verify.py         参考图 vs 出图：逐项对照 + 六类判据 + 三联色差热图
 scripts/preview.py        布局预览

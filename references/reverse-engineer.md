@@ -154,21 +154,23 @@ python scripts/look.py crops/Ghip.png crops/Ghead.png -Q questions.txt
 ## 二、先跑三个数（三十秒）
 
 ```bash
-python scripts/probe.py ref.png
+python scripts/probe.py ref.png        # 与出图后同一把尺，差值才算得出来
+python scripts/design_scan.py ref.png  # 空间分布：色带、12×6 热力锚点、五等分明度
 ```
 
-一次给出：`size / mean / med / dark / mid / bright / nw / p1 / p99 / rgb / sat / lit / shadow / soft / strong / flat`，外加 6×6 明度网格与 hex 采样。
+`probe.py` 一次给出：`size / mean / med / dark / mid / bright / nw / p1 / p99 / rgb / sat / lit / shadow / soft / strong / flat`，外加 6×6 明度网格与 hex 采样。
+`design_scan.py` 的数值部分与 probe 逐位相同（同式重算），额外给「哪块最抢眼、哪块最平、六段色相角」。**两边数字可以直接相减**，这是选择它的原因。
 
 | 数 | 在说什么 | 怎么用 |
 |---|---|---|
 | `mean` `med` | 整体亮度 | 决定明度档，**不要凭感觉定高调/低调** |
-| `dark`（<0.10） | 近黑占比 | 0.00–0.02 = 这张图没有黑；别再写 `near-black` |
+| `dark`（<0.15） | 近黑占比 | 0.00–0.02 = 这张图没有黑；别再写 `near-black` |
 | `p1` / `p99` | 最暗/最亮的 1% | 反推「暗到哪、亮到哪」的边界；`p99 0.95` 说明白停在纸白，没到纯白 |
 | `nw`（近白占比） | 白有没有糊 | 参考图常是 0.01，写错就变 0.4——这一项最能暴露「白」被写糊 |
 | `sat` | 整体饱和 | 决定色数：0.15 左右通常只有一个饱和色 |
 | `soft` / `strong` | 平缓/陡峭梯度占比 | `strong` 高 = 硬光多；低 = 全散光 |
 | `flat` | 平坦区占比 | 平涂设计类会到 0.7–0.8，写实类通常 0.4–0.6 |
-| 6×6 网格 | 亮度分布在哪 | 找「光从哪边来」「哪块是空的」 |
+| 6×6 网格 / 12×6 热力 | 亮度与对比分布在哪 | 找「光从哪边来」「哪块最抢眼、哪块是空的」 |
 | hex 采样 | 实际色号 | **反推色彩唯一可靠的依据** |
 
 ---
