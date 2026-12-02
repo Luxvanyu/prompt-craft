@@ -37,6 +37,7 @@
 │   ├── word-budget.md               字数预算（450–1100 词三档怎么切、超了按什么顺序删）
 │   ├── composition.md               景别 8 级 / 视角 5 种 / 构图 9 种 / 改构图症状表
 │   ├── symptoms.md                  症状 → 改哪句 → 规则编号（出图不对时看这个）
+│   ├── layout.md                    Layout 草稿的六个顶层字段与 bbox 规则（宽高 / 坐标空间 / items）
 │   ├── moss-rules.md                MOSS 实测规则正文 + 完整索引 G1–G98
 │   ├── casebook.md                  G1–G98 的实测实录（证据层，要判据来这里）
 │   ├── gap-audit.md                 缺口台账（已验证 / 判死 / 按规矩不做）
@@ -279,7 +280,7 @@ python scripts/fetch_lexicon.py --packs   # 可选：再抓两个图包，给 co
 加 `--packs` 会把两个图包（10958 条完整提示词 + 参数）也下到同一目录，`python scripts/corpus.py` 就能查
 「别人这个位置写的什么」；图包不进索引，`--packs-only` 可以只下图包不重建索引。
 
-**换机器要改的一处**：`references/casebook.md` 里 `canvas.py` 的命令写的是本机绝对路径，换成你自己 skills 目录下的对应路径即可。另外 `canvas.py` 的 `shortName()` 补丁没跟着本包分发，别人拿到的是原版——框头会退化成「物体」，不影响出图，只影响画布可读性。
+**外部依赖的路径写法**：包里凡是要调本机 skills 目录下别的东西（`canvas.py`、`moss-manga/` 的脚本、法典索引），一律写成 `<skills 根目录>/…`，把前缀换成你自己的就行，没有写死的绝对路径。另外 `canvas.py` 的 `shortName()` 补丁没跟着本包分发，别人拿到的是原版——框头会退化成「物体」，不影响出图，只影响画布可读性。
 
 **已知限制**：
 

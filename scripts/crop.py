@@ -19,6 +19,12 @@ import sys
 
 from PIL import Image
 
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 def crop_and_save(im, box, out, name, long_side):
     c = im.crop(box)
     w, h = c.size
@@ -40,6 +46,8 @@ def main():
     ap.add_argument("--prefix", default="")
     a = ap.parse_args()
 
+    if not os.path.exists(a.image):
+        sys.exit("错误：找不到图片 %s —— 先确认路径；--grid 是整数（3 表示三宫格），--out 指定输出目录。" % a.image)
     im = Image.open(a.image)
     W, H = im.size
     os.makedirs(a.out, exist_ok=True)

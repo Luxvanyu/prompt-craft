@@ -34,6 +34,12 @@ import sys
 import urllib.error
 import urllib.request
 
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 DEFAULT_MODEL = os.environ.get("LOOK_MODEL", "gemini-3-flash-preview")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 CRED = os.path.join(os.path.expanduser("~"), ".dsh", ".credentials.yaml")

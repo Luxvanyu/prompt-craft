@@ -5,8 +5,14 @@
   python preview.py draft.json --out p.png
   python preview.py draft.json --img out.png   # 叠在真实出图上
 """
-import json, sys, argparse
+import json, os, sys, argparse
 from PIL import Image, ImageDraw, ImageFont
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 COLORS = [(255, 90, 90), (90, 160, 255), (255, 200, 60), (120, 220, 120),
           (220, 120, 255), (60, 220, 220), (255, 140, 60), (200, 200, 200)]
@@ -29,6 +35,8 @@ def main():
 
     d = json.load(open(a.draft, encoding='utf-8'))
     W, H = int(d['width']), int(d['height'])
+    if a.img and not os.path.exists(a.img):
+        sys.exit("错误：找不到图片 %s（--img 指向出图成品；不给出图就只看框布局）" % a.img)
     base = Image.open(a.img).convert('RGB').resize((W, H)) if a.img else Image.new('RGB', (W, H), (46, 46, 50))
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     dr = ImageDraw.Draw(ov)

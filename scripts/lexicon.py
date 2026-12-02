@@ -80,6 +80,18 @@ def show(e, verbose=False):
 
 def main():
     argv = sys.argv[1:]
+    if any(a in ("-h", "--help") for a in argv):
+        print("词典查询（7526 条中英词表）\n")
+        print("用法：python lexicon.py <关键词>           中英模糊查")
+        print("      python lexicon.py --exact <tag>     精确查 tag（下划线形式）")
+        print("      python lexicon.py --cat             按分类列")
+        print("      python lexicon.py --in <分类>       某个分类下全部")
+        print("      python lexicon.py --codex <id>      某部法典全部")
+        print("      python lexicon.py --scene           场景/构图类")
+        print("      python lexicon.py --neg <关键词>    负向词反查")
+        print("      -v / --verbose                      带说明与负向")
+        print("\n词典数据要先跑一次 scripts/fetch_lexicon.py（约 7 MB），或设 TAG_LEXICON_QT。")
+        return 0
     idx = load()
     if idx is None:
         return 1

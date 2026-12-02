@@ -21,12 +21,21 @@
     flat            梯度 <0.02 的像素占比（>0.55 大范围 bloom/雾，<0.35 硬光硬边）
     hex 16x11       粗色彩网格，直接读主色，避免「天蓝/青灰」误判
 """
+import os
 import sys
 import numpy as np
 from PIL import Image
 
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 
 def probe(path, patches=None):
+    if not os.path.exists(path):
+        sys.exit("错误：找不到图片 %s" % path)
     im = Image.open(path).convert('RGB')
     W, H = im.size
     a = np.asarray(im).astype(np.float32) / 255.

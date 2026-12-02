@@ -4,7 +4,7 @@
 > 分格漫画页、连续页、同一角色跨页不换脸、按语料抽真实体位。
 >
 > **本文是操作脊柱，不是全量词表**。13,488 条实测语料、十二篇兜底词表、五个脚本仍在
-> `C:/Users/Administrator/.dsh/skills/moss-manga/`（绝对路径，可直接 `node` / `open`）。
+> `<skills 根目录>/moss-manga/`（把前缀换成你自己的 skills 目录，可直接 `node` / `open`）。
 > 需要抄整串、查频次、跑校验时才去那边，日常写页看这里就够。
 
 ---
@@ -116,7 +116,7 @@
 ## 七、出图前自检（跑脚本，不要凭眼睛）
 
 ```bash
-D=C:/Users/Administrator/.dsh/skills/moss-manga/scripts
+D=<skills 根目录>/moss-manga/scripts
 node $D/check-pages.mjs <导出后的 pages.json>     # 单页内部：bbox/气泡/手势/朝向/变种名/三段
 node $D/scene-consistency.mjs <project目录>        # 跨页：同一房间有没有画成两个房间
 node $D/anchor-scenes.mjs <project目录> --dry -v   # 房间锚定修复，先看对照再落盘（自动备份）
@@ -132,7 +132,7 @@ node $D/anchor-scenes.mjs <project目录> --dry -v   # 房间锚定修复，先�
 **不要问「想在哪儿」「什么姿势」「白天还是晚上」**——这些正是该随机定的。`scene-roll.mjs` 一次全定，并把体位接到语料里的真实条目上：
 
 ```bash
-S=C:/Users/Administrator/.dsh/skills/moss-manga/scripts/scene-roll.mjs
+S=<skills 根目录>/moss-manga/scripts/scene-roll.mjs
 node $S --char "koharu (blue archive), pink hair, halo"      # 全随机：时间/场所/家具/光线/镜头
 node $S --char "sensei, koharu" --people 3                    # 三人行
 node $S --char "neru (blue archive)" --taste 触手 --place 浴室  # 限定题材与场所
@@ -149,10 +149,10 @@ node $S --char "koharu" --seed 31337                          # 复现刚才那�
 
 ### 语料库在哪、怎么查
 
-13,488 条实测条目 / 45,256 个标签，索引 `E:/dow/gongzuo/tag-lexicon/index.json`（`TAG_LEXICON` 可覆盖）。
+13,488 条实测条目 / 45,256 个标签，索引由 `TAG_LEXICON` 指向（默认在 `moss-manga` 技能目录下）。
 
 ```bash
-T=C:/Users/Administrator/.dsh/skills/moss-manga/scripts/tag-search.mjs
+T=<skills 根目录>/moss-manga/scripts/tag-search.mjs
 node $T --pose 骑乘位          # 整族骨架：半数以上条目共有的标签，整段照抄
 node $T --pose 各种体位/后入    # 按分类路径匹配，附各条差分
 node $T --random 各种体位 -n 3  # 随机抽 3 条真实整串
@@ -180,7 +180,7 @@ MOSS 定的是**版面**，NAI5 定的是**成片**。同一段戏要 NAI5 版�
 
 ---
 
-## 十、文件地图（都在 `C:/Users/Administrator/.dsh/skills/moss-manga/`）
+## 十、文件地图（都在 `<skills 根目录>/moss-manga/`）
 
 | 文件 | 什么时候翻 |
 |---|---|
