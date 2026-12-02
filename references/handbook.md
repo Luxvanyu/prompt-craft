@@ -60,9 +60,9 @@ references/graphic-design.md 平面设计与海报版式（空间主旨 / 字体
 references/word-budget.md 字数预算
 references/composition.md 景别 / 视角 / 构图
 references/symptoms.md    症状 → 改哪句
-references/moss-rules.md  MOSS 实测规则正文 + 索引 G1–G98
+references/moss-rules.md  MOSS 实测规则正文 + 索引 G1–G106
 references/layout.md      Layout 草稿的六个顶层字段与 bbox 规则
-references/casebook.md    G1–G98 实测证据
+references/casebook.md    G1–G98 实测证据（G99–G106 的判据在 moss-rules 对应条目里）
 references/gap-audit.md   缺口台账
 references/lexicon.md     7526 条中英词表（差一个词叫什么）+ 三条翻译纪律
 references/real-corpus.md 10958 条真提示词的实测分布（tag 密度 / 画师数 / 质量词 / 参数基线）

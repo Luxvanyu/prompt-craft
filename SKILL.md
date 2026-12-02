@@ -26,11 +26,11 @@ description: "任何「把想画的东西写成提示词」的任务都从这里
 | 出图不对 | `references/symptoms.md`（症状 → 改哪句 → 对应规则） |
 | 贴了参考图要复刻／反推 | **`references/reverse-engineer.md`**（先量再写 · **默认出 Layout** · 看画五问 · 色号不是色名 · 返图差值改哪句） |
 | 复刻时要换固定 IP 角色／高难特种构图（悬空、UI、多格群像、混媒介、水中仰浮、倒挂/下腰、强透视错位） | **`references/reverse-patterns.md`**（角色识别度分级 · 清理替换 · 七类易退化构图，逐条标证据等级） |
-| 想知道某条规则凭什么 | `references/casebook.md`（G1–G98 全部实测证据） |
+| 想知道某条规则凭什么 | `references/casebook.md`（G1–G106 全部实测证据） |
 | 想看还有什么题材没测过 | `references/gap-audit.md`（已验证 / 判死 / 不做） |
 | 出现光环/抓杯/头纱等先验污染 | `references/decoupling.md`（先验解绑与负向阻断协议） |
 | 写大动态/动作格斗/空战羽翼 | `references/action-and-motion.md`（四大相位 + 双手闭环 + 羽翼气动学） |
-| 写双人对峙/兵刃交锋/并肩互动 | `references/multi-character.md`（四手全清点 + 特征防火墙 + 接触点能量锚） |
+| 写双人对峙/兵刃交锋/4:1 超长多人群像 | `references/multi-character.md`（四手全清点 + 特征防火墙 + 4:1 双层嵌套与 ±1280 坐标甜区） |
 | 写倒影/雨窗/焦散/羽毛透光 | `references/medium-and-optics.md`（倒置证据链 + 介质归属律 + 纯物理光学） |
 | 写战损破甲/断羽/机能武装 | `references/battle-damage-and-couture.md`（三级战损体系 + 机能四层穿搭法） |
 | 写多光源/双色温分裂/霓虹夜景 | `references/mixed-lighting-and-split-tones.md`（主副光权力阶梯 + 暗部脊梁隔离） |
@@ -50,7 +50,7 @@ description: "任何「把想画的东西写成提示词」的任务都从这里
 | 前缀 | 管什么 | 在哪 |
 |---|---|---|
 | `00–10` | entry.md 的起草槽位与闸门 | `references/entry.md` |
-| `G1–G98` | 一张图的世界逻辑（实测证据编号） | 索引 `moss-rules.md`，证据 `casebook.md` |
+| `G1–G106` | 一张图的世界逻辑（实测证据编号） | 索引 `moss-rules.md`，证据 `casebook.md` |
 | `P1–P9` | 一类题材的工程做法（九期进阶） | 九篇独立文档，入口见 `symptoms.md` 顶部 |
 | `关 1–14` | lint.py 交付前十四道自检关（关 13 美学反八股，关 14 平面排版与解剖硬拦截，均 WARN） | `scripts/lint.py` |
 | `附录 A–I` | 九个审美专题，已独立成篇 | `references/aesthetic/` 下九个文件（a–i 开头） |
@@ -237,7 +237,7 @@ python scripts/corpus.py --find 侧光             # 看一万条真提示词里
 ## 这个包不含什么
 
 - 不出图。它只负责写、验、诊断。
-- `references/casebook.md` 里所有 G 编号都是**某一台模型（MOSS-Image）的实测结论**。换模型时，G1–G98 的「机制」多半仍然成立（那是提示词语义层面的），但具体阈值（词数、bbox 放大倍数）要重新标定。
+- `references/casebook.md` 里所有 G 编号都是**某一台模型（MOSS-Image）的实测结论**。换模型时，G1–G106 的「机制」多半仍然成立（那是提示词语义层面的），但具体阈值（词数、bbox 放大倍数）要重新标定。
 - `references/gap-audit.md` 里标记「不做」的题材是有意的空白，不是遗漏。
 - 那份「八大美学支柱」的八行表已经撤了（七条互相重叠、落不了地），压成五句放在 `references/eye.md` 末尾当方向看。要核对的具体阈值仍以 `casebook.md` 为准。
 - 同类的东西还有一张「核心美学法则」四行表，也撤了——光比衰减、微动与物证、高光锚点这三行本来就是 `lint.py` 关 13 的内容，受光结构面那行在 `references/entry.md` 04 节和 `moss-rules.md` G11（「三个落点，且明确只落这三处」）写得更细。**不要把检查项换一张表再说一遍**：读的人会以为多背一张表就能画好，实际只是把同一件事记了三遍。

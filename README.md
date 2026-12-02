@@ -2,7 +2,7 @@
 
 **一份能单独交付的提示词写作方法**：从「想画什么」到「可编译的提示词」，再到「出图后判断它错在哪一句」。
 
-规则全部来自 174 张出图实验（G1–G98 编号，每条带实测数值），不是审美偏好。合并自 `moss-replica` 与 `aesthetic-core` 两个包。
+规则全部来自 174 张出图实验（G1–G106 编号，每条带实测数值），不是审美偏好。合并自 `moss-replica` 与 `aesthetic-core` 两个包。
 
 **下载**：[最新发行版](https://github.com/Luxvanyu/prompt-craft/releases/latest)——附件名形如 `prompt-craft-v<版本>.zip`，同目录有 `.sha256` 可核对。也可以直接 clone 本仓库：`main` 是完整版，`lite` 分支是轻量版。
 
@@ -38,8 +38,8 @@
 │   ├── composition.md               景别 8 级 / 视角 5 种 / 构图 9 种 / 改构图症状表
 │   ├── symptoms.md                  症状 → 改哪句 → 规则编号（出图不对时看这个）
 │   ├── layout.md                    Layout 草稿的六个顶层字段与 bbox 规则（宽高 / 坐标空间 / items）
-│   ├── moss-rules.md                MOSS 实测规则正文 + 完整索引 G1–G98
-│   ├── casebook.md                  G1–G98 的实测实录（证据层，要判据来这里）
+│   ├── moss-rules.md                MOSS 实测规则正文 + 完整索引 G1–G106
+│   ├── casebook.md                  G1–G98 的实测实录（证据层；G99–G106 的判据写在 moss-rules 对应条目里）
 │   ├── gap-audit.md                 缺口台账（已验证 / 判死 / 按规矩不做）
 │   ├── lexicon.md                   法典词典：7526 条中英词表 + 三条翻译纪律 + 词表反用法
 │   ├── real-corpus.md               一万条真提示词的实测分布：tag 密度 / 画师数 / 质量词 / 参数基线

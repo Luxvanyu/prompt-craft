@@ -328,6 +328,9 @@ def main():
                           dims_for_ratio(r, args.area, args.max_side)[0][1])
             for name, r in (("2:3", 2 / 3.0), ("3:2", 3 / 2.0), ("16:9", 16 / 9.0),
                             ("21:9", 21 / 9.0), ("9:16", 9 / 16.0))))
+        if ow / oh >= 2.8:
+            print("[NOTE] 长卷（≥3:1）：G103 实测的 MOSS 甜区是 2560x640（总像素 1.64M，abs(x)<=1280），"
+                  "本工具的 --max-side 夹取会把它压小；要出 4:1 群像就按 G103 手写 2560x640。")
     elif args.cmd == "grid":
         draw_grid(args.ref, args.output)
     else:
