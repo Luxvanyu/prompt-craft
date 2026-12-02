@@ -13,6 +13,8 @@
 ```
 <skills 根目录>/prompt-craft/
 ├── SKILL.md                入口：七维决策 + 反默认清单 + 模型翻译 + 自检
+├── README.md               这份说明
+├── LICENSE
 ├── references/
 │   ├── eye.md                       动笔之前：找那个不对劲的地方 / 把感受翻成物理量 / 只偷一件 / 什么时候停（1600 字，无检查项）
 │   ├── entry.md                     填空式入口：00 三问 + 01–08 八槽 + 09/10 两闸，填完就是草稿
@@ -50,7 +52,8 @@
 │   ├── cinematic-geometries.md      [P7] 21:9宽银幕与极端机位：翼展全屏填塞、60度陡峭大俯拍四事实
 │   ├── storyboard-and-continuity.md [P8] 序列叙事与漫画多格分镜：跨格角色硬锚定、BBox坐标硬隔离
 │   ├── scenery-and-scale.md         [P9] 无人空景与静物尺度：建筑模数不可动物理尺、厘米级三合一锁定
-│   └── moss-pages.md                MOSS 分格页版面引擎：页面 JSON 七条铁律、角色卡 base+variants、scene-roll（重活在 moss-manga 技能）
+│   ├── moss-pages.md                MOSS 分格页版面引擎：页面 JSON 七条铁律、角色卡 base+variants、scene-roll（重活在 moss-manga 技能）
+│   └── handbook.md                 这份手册：怎么用 / 押在哪几条上 / 已知会犯的错 / 打包清单 / 维护纪律
 └── scripts/
     ├── crop.py                      切块看图：九宫格 + 指定局部，放大到可辨认尺寸（反推第一步）
     ├── look.py                      第二双眼睛：图 + 二十问发给视觉更强的模型，换回可核对答案与 UNCLEAR
