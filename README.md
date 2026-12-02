@@ -5,7 +5,7 @@
 规则全部来自 174 张出图实验（G1–G98 编号，每条带实测数值），不是审美偏好。合并自 `moss-replica` 与 `aesthetic-core` 两个包。
 
 > **这是 `lite` 分支，轻量版。**
-> 16 文件、十道关、`SKILL.md` 只有 246 行，脚本只有 4 个（probe / lint / compile_prompt / preview），没有多引擎翻译与参考图对比。适合想自己往上加东西时当起点。
+> 17 文件、十道关、`SKILL.md` 只有 246 行，脚本只有 4 个（probe / lint / compile_prompt / preview），没有多引擎翻译与参考图对比。适合想自己往上加东西时当起点。
 >
 > 完整版在 [`main` 分支](https://github.com/Luxvanyu/prompt-craft)：41 文件、十三道关、九期进阶工程（先验解绑 / 大动态格斗 / 双人战术对峙 / 介质光学 / 战损物理 / 双色温 / 极端机位 / 多格分镜 / 无人空景），另有 `translate.py` / `verify.py` / `render_krea2_html.py`。
 > ```bash
@@ -21,6 +21,8 @@
 ```
 <skills 根目录>/prompt-craft/
 ├── SKILL.md                入口：七维决策 + 反默认清单 + 模型翻译 + 自检
+├── README.md               这份说明
+├── LICENSE
 ├── references/
 │   ├── entry.md            填空式入口：十一个槽位填完就是一份草稿（从零起草先看这个）
 │   ├── aesthetic.md        审美内核：为什么不好看、七维的哲学层、12 配方、风格提取、批评法
@@ -30,7 +32,8 @@
 │   ├── symptoms.md         症状 → 改哪句 → 规则编号（出图不对时看这个）
 │   ├── moss-rules.md       MOSS 实测规则正文 + 完整索引 G1–G98
 │   ├── casebook.md         G1–G98 的实测实录（证据层，要判据来这里）
-│   └── gap-audit.md        缺口台账（已验证 / 判死 / 按规矩不做）
+│   ├── gap-audit.md        缺口台账（已验证 / 判死 / 按规矩不做）
+│   └── handbook.md         这份手册：怎么用 / 押在哪几条上 / 已知会犯的错 / 打包清单
 └── scripts/
     ├── probe.py            测一张图：mean/dark/mid/nw/p1/p99/sat/lit/shadow/soft/strong + 6×6 网格
     ├── lint.py             草稿十道关自检
