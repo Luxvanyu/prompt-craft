@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draft archive & surgical lock-diff utility for prompt-craft v11.0.
+"""Draft archive & surgical lock-diff utility for prompt-craft v11.1.
 
 Provides:
   - save:      Archive a single draft or a batch entries list into <archive_dir>/<batch_id>.json

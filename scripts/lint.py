@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MOSS 提示词交付前自检（lint v11.0）：把草稿 JSON 和参考图实测值做对照，抓自相矛盾与漏项。
+"""MOSS 提示词交付前自检（lint v11.1）：把草稿 JSON 和参考图实测值做对照，抓自相矛盾与漏项。
 
 用法:
     python scripts/lint.py <草稿.json> [--ref 参考图] [--frustum layout.json]
@@ -156,7 +156,7 @@ RE_NEG_WATERMARK_EXEMPT = re.compile(
     re.I,
 )
 
-# 反推一次一遍过结构校验正则（v11.0+，仅作用于 lint 结构化门禁，不占 moss_pitfalls.json 额度）
+# 反推一次一遍过结构校验正则（v11.1+，仅作用于 lint 结构化门禁，不占 moss_pitfalls.json 额度）
 RE_MULTI_CHAR_IN_ONE_BBOX = re.compile(
     r"(?i)\b(?:trio|group|crowd|three|four|five|3|4|5)\s+(?:distinct\s+)?(?:girls|boys|students|characters|people|figures|women|men|maids)\b"
     r"|\b(?:and|&|,)\s+(?:a|an|the)\s+(?:second|third|fourth)\s+(?:girl|boy|character|woman|man|student)\b"
@@ -222,7 +222,7 @@ _RE_SEATED_OR_CROP = re.compile(
     re.I,
 )
 _RE_WIDE_EXEMPT = re.compile(
-    r"\b(wings?|wide\s+skirt|ballgown|umbrella|parasol|cape|cloak|outstretched\s+arms?|arms?\s+spread|flowing\s+(?:dress|skirt|coat))\b",
+    r"\b(wings?|wide\s+skirt|wide\s+sleeves?|kimono|puffer|parka|winter\s+coat|ballgown|umbrella|parasol|cape|cloak|outstretched\s+arms?|arms?\s+spread|flowing\s+(?:dress|skirt|coat))\b",
     re.I,
 )
 
@@ -614,10 +614,14 @@ def gate8_action_anatomy(txt, draft, add, is_manga=False):
         add(8, WARN, "高动态/俯冲动作中包含羽翼，但未描述羽翼气动受力（折叠/刹车/侧倾）",
             "将羽翼升格为气动控制面（如 wings swept tightly back along spine like a falcon），避免模型画成僵硬背景贴纸")
 
+    _char_count_g8 = sum(1 for it in (draft.get("items") or []) if it.get("label") == "character")
     has_dual_character = bool(re.search(
-        r"\b(two combatants|two girls|two figures|two women|rival|opponent|adversary|facing each other|facing her|facing him)\b",
+        r"\b(two combatants|rival|opponent|adversary|facing each other|duel|standoff)\b",
         low,
-    ))
+    )) or (
+        _char_count_g8 <= 2
+        and bool(re.search(r"\b(two girls|two figures|two women|facing her|facing him)\b", low))
+    )
     if has_dual_character:
         has_rival_hand = bool(re.search(
             r"\b(rival|opponent|adversary|other girl|other swordsman|companion)(?!'s\b)[^\n]{0,240}\b(hand|hands|grip|grips|holding|arm|arms)\b",
@@ -841,7 +845,7 @@ def gate10_layout_typography(draft, add):
             if has_cheesy_shadow and has_block_sans and not is_diegetic_sign:
                 add(10, WARN, "item %d 文字使用了「粗无衬线 + 彩色硬投影」浮空标题，极易出成廉价封面字" % idx,
                     "改用无阴影的粗体几何无衬线/版画体大字、场景原生材质字（Diegetic），或直接去字")
-            # v11.0 实战红线：镂空/切窗大字 <= 5 非空字符
+            # v11.1 实战红线：镂空/切窗大字 <= 5 非空字符
             is_stencil_cutout = bool(re.search(r"\b(?:stencil|cut-?out|peephole|hollow\s+letter|window\s+letter)\b", low))
             non_space_chars = len(re.sub(r"\s+", "", tstr))
             if is_stencil_cutout and non_space_chars > 5:
@@ -852,7 +856,7 @@ def gate10_layout_typography(draft, add):
                     % (idx, tstr[:24], non_space_chars),
                     "镂空大字严格控制在 ≤5 个非空字符（如 LINE 4 / NOIR / 04），或改为纯实心油墨印刷大字",
                 )
-            # v11.0 实战红线：拱形/弯曲/波浪大字必须锁定平涂二维油墨材质，防漂移为 3D 金属立体字
+            # v11.1 实战红线：拱形/弯曲/波浪大字必须锁定平涂二维油墨材质，防漂移为 3D 金属立体字
             is_warped_type = bool(re.search(r"\b(?:arch(?:ed|ing)?|curved|warped|bent\s+text|wave\s+text|arc(?:ed)?)\b", low))
             has_flat_ink_lock = bool(re.search(
                 r"\b(?:flat\s+2d|flat\s+ink|flat\s+vector|flat\s+matte\s+ink|screen-?print(?:ed)?|risograph|"
@@ -871,7 +875,7 @@ def gate10_layout_typography(draft, add):
                     "item %d 拱形/变形大字未锁定平涂二维油墨材质（flat 2D ink），易漂移为 3D 金属/霓虹立体字" % idx,
                     "在 caption 中显式补写正向平面油墨锁词（如 flat 2D screenprinted matte ink, crisp flat vector edges）",
                 )
-            # v11.0 实战红线：text 框与 character 框重叠 > 35%（非镂空/背后分层/场景内贴纸胶带小标）易遮挡或触发排斥偏移
+            # v11.1 实战红线：text 框与 character 框重叠 > 35%（非镂空/背后分层/场景内贴纸胶带小标）易遮挡或触发排斥偏移
             if not is_stencil_cutout and not is_diegetic_sign and not re.search(r"\b(?:behind|depth-interleav|underneath|obscured\s+by|cut\s+behind)\b", low):
                 t_area = max(1.0, bw * bh)
                 for c_idx, cit in enumerate(items):
@@ -1003,12 +1007,17 @@ def gate13_detox_topology(txt, draft, intents, add):
 
     char_items = [(i, it) for i, it in enumerate(draft.get("items") or []) if it.get("label") == "character"]
     obj_items = [(i, it) for i, it in enumerate(draft.get("items") or []) if it.get("label") == "object"]
-    bar_cues = ("railing", "guardrail", "barrier", "handrail", "fence", "crossbar", "barricade")
+    bar_cues = (
+        "railing", "balustrade", "parapet", "guardrail", "barrier",
+        "handrail", "fence", "banister", "crossbar", "barricade",
+    )
     clearance_cues = (
-        "behind her", "behind his", "in front of", "raised upright", "raised vertical",
-        "leans over", "leaning over", "resting on", "clear of", "below her waist",
-        "at her knees", "standing behind", "standing in front", "behind the railing",
-        "in front of the railing", "parallel behind", "strictly behind",
+        "behind her", "behind his", "behind their", "behind all", "in front of",
+        "raised upright", "raised vertical", "leans over", "leaning over", "resting on",
+        "clear of", "below her waist", "at her knees", "standing behind", "standing in front",
+        "behind the railing", "in front of the railing", "in front of the balustrade",
+        "in front of the parapet", "parallel behind", "strictly behind", "horizontally behind",
+        "inner side", "camera side", "safely inside", "terrace side", "walkway side",
     )
     for ci, cit in char_items:
         cbb = cit.get("bbox") or []
@@ -1025,9 +1034,23 @@ def gate13_detox_topology(txt, draft, intents, add):
                         "item %d（栏杆/护栏）与人物 item %d BBox 重叠但未声明前后遮挡关系，极易横穿躯干穿模" % (oi, ci),
                         "明确写死栏杆在人物背后（strictly behind her）、抬起避让（raised upright）或手部搭靠的前后景深层级")
 
+    dropoff_bar_re = r"\b(?:railing|balustrade|parapet|guardrail|handrail|fence|banister|balcony\s+wall|terrace\s+wall)\b"
+    safe_side_cues = (
+        "inner side", "camera side", "safely inside", "terrace side", "walkway side",
+        "strictly behind", "horizontally behind", "running horizontally behind",
+        "behind all", "behind their backs", "behind her back", "behind his back",
+        "in front of the railing", "in front of the balustrade", "in front of the parapet",
+        "in front of the guardrail", "in front of the fence", "standing on the inner",
+        "beyond the railing", "beyond the balustrade", "beyond the parapet",
+    )
+    if char_items and re.search(dropoff_bar_re, low) and not any(sc in low for sc in safe_side_cues):
+        add(13, WARN,
+            "场景含栏杆/护墙边界但未声明人物位于靠镜头的安全内侧（易把角色挤到栏杆外侧悬空）",
+            "显式写死人物站在靠镜头内侧地面、栏杆横向位于所有人身后（e.g. strictly behind all characters on the camera-side terrace floor, sea/drop beyond the balustrade）")
+
     for ci, cit in char_items:
         ccap = (cit.get("caption") or "").lower()
-        if re.search(r"\b(feathered\s+wings?|angel\s+wings?|black\s+wings?|white\s+wings?|demon\s+wings?)\b", ccap):
+        if re.search(r"\b(feathered\s+wings?|angel\s+wings?|black\s+wings?|white\s+wings?|demon\s+wings?)\b(?!\s*(?:hairclip|clip|pin|brooch|earring|charm|motif|pattern|print|logo|emblem))", ccap):
             has_bilateral = any(k in ccap for k in (
                 "both left and right", "both her left", "both his left", "both wings",
                 "pair of", "twin wings", "left wing and right wing", "tucked behind", "partially hidden",
@@ -1303,6 +1326,67 @@ def gate14_swap(draft, frustum_path, add, intents=()):
                 "补写手腕/指尖切入边缘与截断边界（entering from the bottom/top edge, wrists cropped flush at frame border）",
             )
 
+    # 14g: 泛化防呆三警报（浅景深与清晰背景细节自相矛盾 / 单主体补丁膨胀 / 标志性顶部特征遗漏）
+    _has_shallow_dof = bool(re.search(
+        r"(?i)\b(?:shallow\s+depth[- ]of[- ]field|creamy\s+(?:out-of-focus\s+)?bokeh|"
+        r"heavily\s+blurred\s+background|melted\s+into\s+(?:creamy\s+)?(?:out-of-focus\s+)?bokeh|"
+        r"f/1\.[248]|85mm\s+f/1\.[248])\b",
+        sum_cap,
+    ))
+    _has_crisp_bg_conflict = bool(re.search(
+        r"(?i)\b(?:in\s+sharp\s+focus\s+throughout|crisp\s+(?:distant|background|skyline|horizon|water\s+ripples)|"
+        r"sharp\s+background\s+details?|clear\s+shimmering\s+(?:golden\s+)?reflection\s+path)\b",
+        sum_cap,
+    ))
+    if _has_shallow_dof and _has_crisp_bg_conflict:
+        add(
+            14,
+            WARN,
+            "浅景深/虚化声明与清晰背景纹理/倒影描写自相矛盾，模型易把背景拉回全景深锐利",
+            "删去背景清晰纹理与锐利倒影描写，只保留焦点主体的清晰细节与背景奶油虚化",
+        )
+    _text_items = [it for it in items if it.get("label") == "text"]
+    _sum_words = len(re.findall(r"[A-Za-z0-9_'-]+", sum_cap))
+    if len(char_items) == 1 and len(_text_items) == 0 and not is_collage_canvas and _sum_words > 230:
+        add(
+            14,
+            WARN,
+            "单主体反推 summary.caption 偏长（%d 词 > 230 词），疑似多轮局部补丁堆砌稀释主权重" % _sum_words,
+            "先复核景深虚实、身体底座姿态与主光冷暖反差三根大梁；优先删冗余修饰或归零重写",
+        )
+    _ip_overhead_cues = (
+        ("blue archive", r"\bhalo\b", "光环（halo）"),
+    )
+    _is_silhouette_or_hidden = bool(re.search(
+        r"(?i)\b(?:silhouette|double[- ]exposure|halo\s+(?:hidden|cropped|out\s+of\s+frame)|top\s+of\s+head\s+cropped)\b",
+        full_swap_txt,
+    ))
+    if not _is_silhouette_or_hidden:
+        for _ip_tag, _trait_pat, _trait_label in _ip_overhead_cues:
+            _matched_idxs = [
+                idx for idx, it in char_items
+                if _ip_tag in " ".join(str(t).lower() for t in (it.get("tags") or []))
+            ]
+            if not _matched_idxs:
+                continue
+            _in_sum = bool(re.search(_trait_pat, sum_cap, re.I))
+            _miss_items = [
+                idx for idx in _matched_idxs
+                if not re.search(_trait_pat, (items[idx].get("caption") or ""), re.I)
+            ]
+            if (not _in_sum) or _miss_items:
+                _parts = []
+                if not _in_sum:
+                    _parts.append("summary.caption")
+                if _miss_items:
+                    _parts.append(", ".join("items[%d].caption" % i for i in _miss_items))
+                add(
+                    14,
+                    WARN,
+                    "检测到 %s 角色，但 %s 未双写标志性顶部特征 %s（易被底模漏画）" % (_ip_tag, " 与 ".join(_parts), _trait_label),
+                    "在 summary 与对应 character 框同时显式补充该标志特征的形态、色相与顶部净空（若构图刻意裁切隐藏可忽略）",
+                )
+
 
 def _check_hard_string_syntax(val, loc, add, *, allow_lf: bool = False):
     """硬语法防炸线：递归检查字符串内不得含双引号 \" 或非法换行符/行段分隔符；items[].text 按 MOSS 官方规范放行 \\n（JSON 序列化为 \\\\n）。"""
@@ -1384,7 +1468,7 @@ def lint(draft, ref=None, intents=(), mode="auto", frustum_path=None, lab: bool 
                 add(
                     10,
                     WARN,
-                    "[Spatial Mandatory · v11.0] Light 轨纯 caption 涉及文字/海报/版式设计，建议升级为 MOSS Spatial Layout JSON",
+                    "[Spatial Mandatory · v11.1] Light 轨纯 caption 涉及文字/海报/版式设计，建议升级为 MOSS Spatial Layout JSON",
                     '改用带 width/height（16 倍数）、summary 与独立 label="text"（含 16px 对齐 bbox）的 Spatial Layout JSON',
                 )
     else:
@@ -1764,9 +1848,11 @@ def lint(draft, ref=None, intents=(), mode="auto", frustum_path=None, lab: bool 
     ])
     if eff_mode != "light" and not is_manga:
         has_pitch = re.search(
-            r"(from below|from above|overhead|eye height|eye level|eye line|"
+            r"(from below|from above|overhead|eye height|eye[ -]level|eye line|"
+            r"low[ -]angle|high[ -]angle|ground[ -]level|floor[ -]level|ground[ -]skimming|"
+            r"oblique|upward|downward|bird'?s[ -]eye|worm'?s[ -]eye|"
             r"looks? (slightly )?(up|down)|looking (slightly )?(up|down)|"
-            r"height of|chest height|floor level|steep angle|tipped (down|up)|"
+            r"height of|chest height|steep angle|tipped (down|up)|"
             r"above the height|below the level|low near|low to the)",
             txt,
         ) is not None
@@ -1777,6 +1863,7 @@ def lint(draft, ref=None, intents=(), mode="auto", frustum_path=None, lab: bool 
         ) is not None
         has_tilt = re.search(
             r"(lens level|level with|square to|tilted|rolled|rotated|degrees|"
+            r"dutch angle|slanted|canted|straight-on|level horizon|horizontal|"
             r"parallel to the sides|no tilt|zero tilt|camera level|"
             r"dead level|stays vertical|stays plumb|runs level|runs dead level|"
             r"does not lean|no lean|holds level|"
@@ -1877,6 +1964,13 @@ def lint(draft, ref=None, intents=(), mode="auto", frustum_path=None, lab: bool 
             add(12, WARN,
                 "多人同框（%d 人）未写相对身高或体型差锚点，易全员均码化" % len(vis_chars),
                 "补一句相对身高/体型参照并拉开 bbox 顶边差")
+    if len(vis_chars) >= 4 and W and H and not is_manga:
+        _y1s = [it["bbox"][1] / float(H) for _, it in vis_chars]
+        _y2s = [it["bbox"][3] / float(H) for _, it in vis_chars]
+        if (max(_y1s) - min(_y1s)) < 0.06 and (max(_y2s) - min(_y2s)) < 0.06:
+            add(12, WARN,
+                "多人同框（%d 人）所有人物框顶底边几乎拉齐成一条水平线，易退化成平面立牌" % len(vis_chars),
+                "拉开部分人物框的高低错层或前后景深，并赋予不同物理姿态与动作落点")
 
     if vis_chars and W and H:
         if (not is_manga) and len(vis_chars) >= 4 and (int(W) * int(H) < 1344 * 1344 or min(int(W), int(H)) < 1152):
@@ -2093,7 +2187,7 @@ def lint_draft(draft, ref=None, intents=(), mode="auto", frustum_path=None, lab:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        description="MOSS 提示词交付前 14 道关自检（prompt-craft v11.0）"
+        description="MOSS 提示词交付前 14 道关自检（prompt-craft v11.1）"
     )
     ap.add_argument("draft", help="草稿 JSON 文件路径")
     ap.add_argument("--ref", dest="ref_path", default=None, help="参考图路径（开启关 2 数值对照）")

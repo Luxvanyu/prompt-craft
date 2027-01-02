@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.0 Spatial Mandatory Enforcement, Edge-Case Hardening & Health-Check Tests."""
+"""v11.1 Spatial Mandatory Enforcement, Edge-Case Hardening & Health-Check Tests."""
 
 from __future__ import annotations
 
@@ -129,7 +129,7 @@ class TestV73SpatialAndHardening(unittest.TestCase):
         # 1. Light-track poster advisory
         cap_poster = {"caption": "minimalist editorial poster with bold title 'QUIET TIDE' printed on raw cotton paper in daylight"}
         res_p = lint.lint_draft(cap_poster, record_pitfall_hits=False)
-        self.assertTrue(any("[Spatial Mandatory · v11.0]" in f[2] for f in res_p))
+        self.assertTrue(any("[Spatial Mandatory · v11.1]" in f[2] for f in res_p))
 
         # 2. Stencil > 5 non-space chars WARN + arched without flat 2D ink WARN + >35% text-over-char WARN
         spatial_bad = {
@@ -253,7 +253,7 @@ class TestV73SpatialAndHardening(unittest.TestCase):
 
     # ---------- D9: Health Check Version & Asset Parity ----------
     def test_health_check_v73_metadata_and_checks(self) -> None:
-        self.assertEqual(health_check.VERSION, "11.0")
+        self.assertEqual(health_check.VERSION, "11.1")
         self.assertEqual(health_check.PITFALL_MAX_ENTRIES, 24)
         self.assertIn("references/kinetic-type-poster.md", health_check.CORE_ASSETS)
         c1 = health_check.check_1_core_assets()

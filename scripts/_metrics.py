@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""_metrics.py — prompt-craft v11.0 公共图像指标与 Frustum 校验内核。
+"""_metrics.py — prompt-craft v11.1 公共图像指标与 Frustum 校验内核。
 
 统一 lint.py、verify.py 及下游交付脚本的图像统计口径与 3D 视锥校验逻辑，
 消除阈值分裂与重复实现。

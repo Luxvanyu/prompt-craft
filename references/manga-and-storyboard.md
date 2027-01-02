@@ -1,4 +1,4 @@
-# 漫画分镜与连续镜头规范（Manga & Storyboard · v11.0）
+# 漫画分镜与连续镜头规范（Manga & Storyboard · v11.1）
 
 > 专用于单页多格漫画、双联/四格、连续分镜脚本与跨格一致性控制（MOSS 轨编译必传 `--intent manga` 或 `storyboard`）。
 

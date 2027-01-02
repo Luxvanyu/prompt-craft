@@ -1,4 +1,4 @@
-# 新手首次引导与 9 维审美体检卡（Onboarding & Aesthetic Calibration · v11.0）
+# 新手首次引导与 9 维审美体检卡（Onboarding & Aesthetic Calibration · v11.1）
 
 > **仅按需加载**：平时写词不加载本卡。仅当检测到**新用户首次启用且无个人审美档**（平台记忆中无审美档案且本地无 `references/personal_profile.json`），或用户主动说 **“怎么用 / 新手引导 / 做审美问卷 / 重测审美”** 时读取。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Director-First Creative Ignition & Optional Structure Drawer Roller (v11.0).
+"""Director-First Creative Ignition & Optional Structure Drawer Roller (v11.1).
 
 Default lane: `story` (1+1 Subtraction Budget Lock: 1 concept breach + 1 visual skin atom).
 Optional low-frequency lanes:
@@ -151,6 +151,58 @@ PERSPECTIVES_7 = [
         "wide-angle 13mm lens with pronounced outward barrel distortion bowing straight doorframes, window mullions, and outer room edges gently outward",
     ),
 ]
+
+
+
+# ── Spark Lane: Oblique Constraints × MAP-Elites 2D Eco-Grid × Remote Anchors ──
+SPARK_OBLIQUE = [
+    "把最该出现的主体物彻底拿走，只留刚发生过的物理痕迹或倒影",
+    "让原本是背景/配角的小东西膨胀成霸占画面的绝对主角",
+    "用极其严肃的仪式感干一件极其荒诞微小的 0.5 秒蠢事",
+    "正午刺眼大太阳下，画一个完全不合时宜的室内/卧室行为",
+    "把人物压缩进反光面/凸面镜/玻璃倒影里，真实身体只露一角",
+    "一场已经彻底失控的微型灾难，但主角还试图维持体面",
+    "像玩具说明书或复古平面海报一样高饱和直白、零阴郁灰霾",
+    "从一只动物或无生命小物件的视高，仰看人类笨拙的瞬间",
+    "把两个完全不该同时出现的季节或气温硬焊进同一画面",
+    "全员都在盯画外同一个看不见的东西，只有一个人背对它",
+    "正负空间轮廓寄生：让衣摆/发丝/阴影凹陷处拼出第二个概念剪影",
+    "递进没收常规退路：禁正面看镜头、禁常规站姿、禁平庸摆拍手持",
+]
+
+SPARK_MOODS = ["极冷淡/抽离", "松弛鲜活日常", "荒诞冷幽默", "失控热闹喜剧"]
+SPARK_ORDERS = ["极简纯色块平面", "不浪漫的真实生活切片", "高密度找茬/群像"]
+
+SPARK_REMOTE_ANCHORS = [
+    "老式理发店洗头椅", "菜市场透明塑料门帘", "自动洗车房巨型滚筒刷", "超市电子称重台",
+    "公交车最后一排颠簸瞬间", "便利店自动门夹缝", "快化掉的冰棍粘住按钮", "一叠飞散的过期小票",
+    "投币自助洗衣机滚筒前", "被风吹翻骨架的塑料伞", "学校午休课桌底下", "晃动的电梯不锈钢反光壁",
+    "大太阳下的空泳池底", "刚断掉提手的塑料购物袋", "路边凸面交通反光镜", "堆满纸箱的快递驿站货架",
+]
+
+
+def roll_spark(count: int, seed: Optional[int] = None) -> List[dict]:
+    rng = random.Random(seed) if seed is not None else random.SystemRandom()
+    grid_cells = [(m, o) for m in SPARK_MOODS for o in SPARK_ORDERS]
+    rng.shuffle(grid_cells)
+    obliques = list(SPARK_OBLIQUE)
+    anchors = list(SPARK_REMOTE_ANCHORS)
+    rng.shuffle(obliques)
+    rng.shuffle(anchors)
+    rows = []
+    for i in range(count):
+        mood, order = grid_cells[i % len(grid_cells)]
+        rows.append({
+            "index": i + 1,
+            "lane": "spark",
+            "eco_cell": f"{mood} × {order}",
+            "eco_mood": mood,
+            "eco_order": order,
+            "oblique_constraint": obliques[i % len(obliques)],
+            "remote_anchor": anchors[i % len(anchors)],
+            "protocol": "ReDNA 先忘掉角色想视觉奇观 -> 口述长尾采样 (p < 0.10) -> Ekphrasis 零修辞裸检 -> 语感随物种走",
+        })
+    return rows
 
 
 def _load_grid(path: Optional[Path]) -> dict:
@@ -515,7 +567,7 @@ def main() -> int:
     parser.add_argument("--count", "-n", "--n", dest="count", type=int, default=3, help="Number of cards to roll (1-6)")
     parser.add_argument(
         "--lane",
-        choices=("story", "perspective", "skeleton", "matrix"),
+        choices=("story", "perspective", "skeleton", "matrix", "spark"),
         default=None,
         help="story (default), perspective (7 optical perspectives), skeleton (45-seed drawer), or matrix (Hourglass 3-plane pure-content matrix)",
     )
@@ -557,6 +609,19 @@ def main() -> int:
         parser.error("--count must be a positive integer (>= 1)")
     count = min(args.count, 6)
 
+    if args.lane == "spark":
+        rows = roll_spark(count, seed=args.seed)
+        if args.json:
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+            return 0
+        print(f"=== 三步破坍缩真随机点火（{len(rows)} 组 · 迂回约束 × 二维生态格 × 远距锚点）===")
+        for r in rows:
+            print(f"\n[Spark #{r['index']:02d} · 生态格: {r['eco_cell']}]")
+            print(f"  迂回约束: {r['oblique_constraint']}")
+            print(f"  远距锚点: {r['remote_anchor']}")
+            print(f"  执行协议: {r['protocol']}")
+        return 0
+
     if args.lane == "matrix":
         rows = roll_matrix(count, seed=args.seed, collide=args.collide)
         if args.json:
@@ -580,7 +645,7 @@ def main() -> int:
         if args.json:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
             return 0
-        print(f"=== 原生导演点火 v11.0（{len(rows)} 组 · 预算锁: 1 破口 + 1 皮肤 · budget={args.budget}）===")
+        print(f"=== 原生导演点火 v11.1（{len(rows)} 组 · 预算锁: 1 破口 + 1 皮肤 · budget={args.budget}）===")
         for r in rows:
             print(f"\n[Spark #{r['slot']} · {r['breach_type']}]")
             print(f"  唯一破口: {r['breach']}")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MOSS-Image dynamic pitfall ledger CLI (v11.0).
+"""MOSS-Image dynamic pitfall ledger CLI (v11.1).
 
 Manages `references/moss_pitfalls.json` with a hard cap of MAX_ENTRIES = 24,
 regex validation, duplicate checks, atomic writes with flock, hit counting,

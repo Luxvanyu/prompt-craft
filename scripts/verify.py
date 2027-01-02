@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verify.py — 参考图 vs 出图 的逐项数值对比与色差热图（v11.0）。
+"""verify.py — 参考图 vs 出图 的逐项数值对比与色差热图（v11.1）。
 
 用法：
     python scripts/verify.py 参考图.png 出图.png --out-dir . --tag 名字
@@ -272,7 +272,7 @@ def fmt_grid(ref, out):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="参考图 / 出图 逐项对比（prompt-craft v11.0）")
+    ap = argparse.ArgumentParser(description="参考图 / 出图 逐项对比（prompt-craft v11.1）")
     ap.add_argument("ref", help="参考图")
     ap.add_argument("out", help="出图")
     ap.add_argument("--out-dir", default=".", help="三联对比图输出目录")

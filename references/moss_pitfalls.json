@@ -9,42 +9,6 @@
     "created_at": "2026-12-16T00:00:00+00:00"
   },
   {
-    "id": "P02",
-    "pattern": "(?i)\\bunfaired\\b",
-    "reason": "unfaired 词根激活 fairing 强先验，易诱发外骨骼机甲护甲或跑车风挡",
-    "replacement": "naked stripped bare-frame vintage street motorcycle, exposed round headlamp",
-    "hits": 0,
-    "status": "active",
-    "created_at": "2026-12-16T00:00:00+00:00"
-  },
-  {
-    "id": "P03",
-    "pattern": "(?i)\\bunplugged\\b",
-    "reason": "unplugged 触发通电与插座先验，易反向诱发发光电线或亮灯状态",
-    "replacement": "loose detached cord with two-prong plug resting on the floor / cordless",
-    "hits": 0,
-    "status": "active",
-    "created_at": "2026-12-16T00:00:00+00:00"
-  },
-  {
-    "id": "P04",
-    "pattern": "(?i)\\b(?:blank|empty)\\s+sign(?:board)?\\b",
-    "reason": "blank/empty sign(board) 触发招牌文字先验，易在牌面反向塞入乱码假字",
-    "replacement": "bare weathered matte metal panel / unpainted smooth wooden plank",
-    "hits": 0,
-    "status": "active",
-    "created_at": "2026-12-16T00:00:00+00:00"
-  },
-  {
-    "id": "P05",
-    "pattern": "(?i)\\bno\\s+people\\b|\\bempty\\s+crowd\\b",
-    "reason": "no people / empty crowd 携带人群强先验，易在空景中反向召唤多余路人",
-    "replacement": "deserted quiet street / solitary sunlit alleyway / vacant platform",
-    "hits": 0,
-    "status": "active",
-    "created_at": "2026-12-16T00:00:00+00:00"
-  },
-  {
     "id": "P06",
     "pattern": "(?i)\\b(?:2d\\s+japanese\\s+(?:line[- ]?art|anime)\\s+illustration|flat\\s+cel[- ]?shaded\\s+illustration|anime\\s+2d\\s+illustration)\\b",
     "reason": "给二次元/同人角色硬加 2D 插画介质词头会反向压垮 MOSS 实拍光影与官设召回，退化为僵硬平涂立绘",
@@ -70,24 +34,6 @@
     "hits": 0,
     "status": "active",
     "created_at": "2026-12-17T09:42:12+00:00"
-  },
-  {
-    "id": "P09",
-    "pattern": "(?i)\\bspider-?man(?:-like)?\\b",
-    "reason": "在手势描述中写 Spiderman 会触发高空吐丝手势强先验，把掌心拽飞到画面上方脱离目标道具",
-    "replacement": "open three-finger splay with thumb, index, and pinky extended while middle and ring fingers curl neatly into the palm",
-    "hits": 0,
-    "status": "active",
-    "created_at": "2026-12-18T08:18:26+00:00"
-  },
-  {
-    "id": "P10",
-    "pattern": "(?i)\\bsword-?hand\\b|剑指",
-    "reason": "sword-hand / 剑指会强迫大拇指横压掌心，破坏平摊掌心的二指手势（如以下犯上）",
-    "replacement": "flat empty open palm with index and middle fingers extended straight, parallel, and touching edge-to-edge while ring finger and pinky fold down tightly",
-    "hits": 0,
-    "status": "active",
-    "created_at": "2026-12-18T08:18:26+00:00"
   },
   {
     "id": "P11",
@@ -185,9 +131,18 @@
     "pattern": "(?i)\\b(?:raised\\s+hands?|arms?\\s+raised\\s+vaguely|hands?\\s+gesturing\\s+wildly)\\b",
     "reason": "笼统写 raised hands 未绑定左右肩到具体落点，易在胸口或身侧滋生多臂或错位手掌",
     "replacement": "explicitly anchor right arm (viewer's left) and left arm (viewer's right) with elbow bend and exact contact/resting points",
-    "hits": 5,
+    "hits": 7,
     "status": "active",
     "created_at": "2026-12-19T12:00:00+00:00",
-    "last_hit": "2026-12-27T11:41:06Z"
+    "last_hit": "2026-12-30T05:19:44Z"
+  },
+  {
+    "id": "P22",
+    "pattern": "(?i)\\b(?:railing|balustrade|parapet|guardrail|handrail|fence|banister)\\s+(?:curves?|sweeps?|angles?|runs?\\s+diagonally|cuts?\\s+across)\\b",
+    "reason": "栏杆/护墙斜切或向画面中段弯曲时，会与横排人物框冲突，极易把部分角色挤到栏杆外侧悬空",
+    "replacement": "a low horizontal railing/balustrade running straight behind all characters on the inner camera-side floor, with the outer drop/scenery strictly beyond the railing",
+    "hits": 0,
+    "status": "active",
+    "created_at": "2026-12-31T14:15:00+00:00"
   }
 ]

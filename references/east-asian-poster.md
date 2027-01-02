@@ -1,4 +1,4 @@
-# 东亚当代「实拍摄影 × 空间排版」专精卡（v11.0 · 按需加载）
+# 东亚当代「实拍摄影 × 空间排版」专精卡（v11.1 · 按需加载）
 
 > 面向中日韩电影主视觉、独立专辑封套、展览海报与文学书封（独立与 L1 协同通用）。独立创作先按 `references/genre-playbooks.md` 簇 D **五步思维链**从情绪动词与姿态切出负空间，再用本卡作**物理落位与 MOSS 防崩参考**（非开局招式菜单）。MOSS 轨所有文字/海报强制走 Spatial Layout JSON（底层坐标、16px/32px、`\n`、右缘留白与 `18%–30%` 肩压字数学以 `references/moss-layout.md` 为 SSOT）；非 MOSS 引擎走 `references/multi-engine-guide.md`。
 

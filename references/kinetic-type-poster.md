@@ -1,4 +1,4 @@
-# Kinetic Type Poster v11.0 · 大字场域 × 镜头咬合潮流海报（按需加载）
+# Kinetic Type Poster v11.1 · 大字场域 × 镜头咬合潮流海报（按需加载）
 
 > **画幅分级**：单主标题潮流海报默认走 S/M 档（`832x1248` / `960x1440`），仅密集微字/多框拼贴升 L 档（`1024x1536`+），详见 `references/moss-layout.md` §二。
 

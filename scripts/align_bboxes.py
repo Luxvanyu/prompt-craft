@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MOSS Layout 框对齐（v11.0）：16px 吸附 + 背景到前景排序 + 主色采样 + 叠框核验。
+"""MOSS Layout 框对齐（v11.1）：16px 吸附 + 背景到前景排序 + 主色采样 + 叠框核验。
 
 做法参考 liangci-ai/MOSS-YXBOX 的几条经验（GRID=16、MIN_BOX=16、
 背景到前景排列、palette 锚定）。GRID=16 是 MOSS latent 的硬约束；

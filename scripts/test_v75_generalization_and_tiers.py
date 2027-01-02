@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.0 (cumulative tier & generalization suite) Generalization, Style-Free --swap, and S/M/L Resolution Tier regression tests."""
+"""v11.1 (cumulative tier & generalization suite) Generalization, Style-Free --swap, and S/M/L Resolution Tier regression tests."""
 
 from __future__ import annotations
 

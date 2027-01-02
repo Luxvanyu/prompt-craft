@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-Click Engineering Health Check for prompt-craft v11.0.
+"""One-Click Engineering Health Check for prompt-craft v11.1.
 
 Zero external dependencies (Python 3 stdlib only, Windows -B UTF-8 safe).
 
@@ -34,7 +34,7 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = SKILL_DIR / "scripts"
 REFS_DIR = SKILL_DIR / "references"
 
-VERSION = "11.0"
+VERSION = "11.1"
 
 CORE_ASSETS: Tuple[str, ...] = (
     "SKILL.md",
@@ -71,6 +71,7 @@ CORE_SCRIPTS: Tuple[str, ...] = (
     "scripts/draft_archive.py",
     "scripts/pitfall_ledger.py",
     "scripts/frustum_preview.py",
+    "scripts/inspect_image.py",
     "scripts/ignite_roll.py",
     "scripts/lint.py",
     "scripts/verify.py",

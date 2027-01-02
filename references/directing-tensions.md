@@ -1,4 +1,4 @@
-# 题材导演卡与海报防乱码铁律（Directing Tensions v11.0）
+# 题材导演卡与海报防乱码铁律（Directing Tensions v11.1）
 
 > 平时不全部加载，只按命题挑 **1 节**启用。只写镜头看得见的物理几何、物件与动作，不写抽象情绪词（沙漏骨架与光影底座见 `references/director-core.md`，细分题材点子见 `references/genre-playbooks.md`）。
 

@@ -1,4 +1,4 @@
-"""prompt-craft v11.0 scripts package.
+"""prompt-craft v11.1 scripts package.
 
 Exports package-safe entrypoints for linting, compiling, single-draft delivery,
 batch delivery (ComfyUI-BatchPromptResParser), and cross-draft diversity checks.

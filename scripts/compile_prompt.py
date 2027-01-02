@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile a prompt-craft v11.0 MOSS-Image spatial layout draft into official single-line JSON.
+"""Compile a prompt-craft v11.1 MOSS-Image spatial layout draft into official single-line JSON.
 
 Validates the 16px grid, abs/xyxy -> abs_centralized/yxyx conversion, field whitelists,
 and strips optional align_bboxes.py work-only z_layer markers before output.

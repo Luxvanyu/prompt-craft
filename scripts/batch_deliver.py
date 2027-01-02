@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch delivery CLI for ComfyUI-BatchPromptResParser (prompt-craft v11.0).
+"""Batch delivery CLI for ComfyUI-BatchPromptResParser (prompt-craft v11.1).
 
 Accepts either:
   1. A JSON list file (e.g. ``batch.json``) containing 4-10 draft objects,
@@ -227,6 +227,9 @@ def _normalize_entry(
             if str(x).strip()
         ]
         explicit_id = draft_obj.pop("_id", None)
+        # Support {"prompt": "..."} alias for pure-caption light drafts
+        if "prompt" in draft_obj and "caption" not in draft_obj and "items" not in draft_obj and "summary" not in draft_obj:
+            draft_obj["caption"] = draft_obj.pop("prompt")
         # For pure-caption drafts stored in a batch list, hoist optional header-only keys
         # so compile_prompt receives the strict {"caption": "..."} schema.
         if "caption" in draft_obj and "items" not in draft_obj and "summary" not in draft_obj:
@@ -285,8 +288,43 @@ def _auto_discover_frustum(entry: BatchEntry) -> Path | None:
     return None
 
 
+def _load_plain_text_draft(path: Path) -> dict[str, Any]:
+    """Parse a .txt MOSS-Light draft (optional first-line '### Title | WxH' header)."""
+    raw_lines = path.read_text(encoding="utf-8").splitlines()
+    title = path.stem
+    w: int | None = None
+    h: int | None = None
+    body_lines: list[str] = []
+    header_checked = False
+    for line in raw_lines:
+        s = line.strip()
+        if not header_checked and not s:
+            continue
+        if not header_checked:
+            header_checked = True
+            if s.startswith("### "):
+                hdr = s[4:].strip()
+                if "|" in hdr:
+                    t_part, sz_part = hdr.rsplit("|", 1)
+                    if t_part.strip():
+                        title = t_part.strip()
+                    m_sz = re.match(r"^(\d+)\s*[xX×]\s*(\d+)$", sz_part.strip())
+                    if m_sz:
+                        w, h = int(m_sz.group(1)), int(m_sz.group(2))
+                elif hdr:
+                    title = hdr
+                continue
+        if s:
+            body_lines.append(s)
+    payload: dict[str, Any] = {"title": title, "caption": " ".join(body_lines).strip()}
+    if w and h:
+        payload["width"] = w
+        payload["height"] = h
+    return payload
+
+
 def load_batch_entries(inputs: list[Path]) -> list[BatchEntry]:
-    """Load batch entries from a directory, a JSON list file, or explicit draft files."""
+    """Load batch entries from a directory, a JSON list file, or explicit draft/txt files."""
     entries: list[BatchEntry] = []
     next_seq = 1
 
@@ -296,10 +334,11 @@ def load_batch_entries(inputs: list[Path]) -> list[BatchEntry]:
                 p for p in sorted(inp.glob("*.json"), key=_natural_sort_key)
                 if not any(p.name.endswith(sfx) for sfx in _SKIP_SUFFIXES)
             ]
-            if not files:
-                raise ValueError(f"Directory contains no draft *.json files: {inp}")
-            for p in files:
-                data = _load_json_strict(p)
+            txt_files = sorted(inp.glob("*.txt"), key=_natural_sort_key) if not files else []
+            if not files and not txt_files:
+                raise ValueError(f"Directory contains no draft *.json or *.txt files: {inp}")
+            for p in (files or txt_files):
+                data = _load_plain_text_draft(p) if p.suffix.lower() == ".txt" else _load_json_strict(p)
                 entries.append(
                     _normalize_entry(
                         data, next_seq, p.parent, fallback_title=p.stem, source_path=p, from_list=False
@@ -307,7 +346,7 @@ def load_batch_entries(inputs: list[Path]) -> list[BatchEntry]:
                 )
                 next_seq += 1
         elif inp.is_file():
-            data = _load_json_strict(inp)
+            data = _load_plain_text_draft(inp) if inp.suffix.lower() == ".txt" else _load_json_strict(inp)
             if isinstance(data, list):
                 for idx, item in enumerate(data, 1):
                     entries.append(

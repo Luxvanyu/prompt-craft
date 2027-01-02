@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dual-Layer Structure Bank Manager for prompt-craft v11.0 (Starter Seed + Slim 5-Field User Bank).
+"""Dual-Layer Structure Bank Manager for prompt-craft v11.1 (Starter Seed + Slim 5-Field User Bank).
 
 Zero external dependencies (Python 3 stdlib only).
 
@@ -829,7 +829,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
         lanes = dict(Counter(e.get("lane") or e.get("pool") for e in items))
         return f"  {name:<10}: {len(items):>3} 条 ({kb:>5.1f} KB) | lanes={lanes}"
 
-    print("=== prompt-craft v11.0 双层骨架库统计 ===")
+    print("=== prompt-craft v11.1 双层骨架库统计 ===")
     print(_fmt("starter", starter, STARTER_PATH))
     print(_fmt("user", user, USER_PATH))
     total_kb = (

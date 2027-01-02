@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.0 Nuwa Three-Specialist Fusion, Lint Hardening, Starter Bank & Delivery Edge-Case Regression Tests."""
+"""v11.1 Nuwa Three-Specialist Fusion, Lint Hardening, Starter Bank & Delivery Edge-Case Regression Tests."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ class TestV72NuwaFusion(unittest.TestCase):
         import re as _re
         pit_path = SKILL_DIR / "references" / "moss_pitfalls.json"
         data = json.loads(pit_path.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(data), 21)
+        self.assertGreaterEqual(len(data), 14)
         self.assertLessEqual(len(data), 24)
         by_id = {e["id"]: e for e in data}
         for pid in ("P11", "P12", "P13", "P14", "P15", "P16", "P17", "P18", "P19", "P20", "P21"):
@@ -136,8 +136,8 @@ class TestV72NuwaFusion(unittest.TestCase):
     def test_doc_parity_and_new_reference_cards_exist(self):
         skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         readme_md = (SKILL_DIR / "README.md").read_text(encoding="utf-8")
-        self.assertIn("v11.0", skill_md)
-        self.assertIn("v11.0", readme_md)
+        self.assertIn("v11.1", skill_md)
+        self.assertIn("v11.1", readme_md)
         self.assertNotIn("四引擎", readme_md)
         self.assertIn("Anima", readme_md)
         self.assertTrue((SKILL_DIR / "references" / "east-asian-poster.md").is_file())

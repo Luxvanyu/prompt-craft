@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.0 (cumulative golden suite) Production Golden Regression & Long-Term Hygiene Suite.
+"""v11.1 (cumulative golden suite) Production Golden Regression & Long-Term Hygiene Suite.
 
 Covers 6 production golden regression scenarios:
   1. East-Asian live poster Spatial JSON compile + lint PASS (M-tier 960x1440, Tier A routing).

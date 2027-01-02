@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dual-track delivery compiler for MOSS-Image Layout & Caption drafts (v11.0).
+"""Dual-track delivery compiler for MOSS-Image Layout & Caption drafts (v11.1).
 
 Supports two tracks via --mode {auto,light,spatial}:
   - light (1-2 items, minimalist/flat/doodle/graphic/caption):
@@ -33,7 +33,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import compile_prompt as cp  # noqa: E402
 import lint as lint_mod  # noqa: E402
 
-# v11.0: only hard FAILs block; WARNs are non-blocking advisories.
+# v11.1: only hard FAILs block; WARNs are non-blocking advisories.
 MAX_WAIVERS = 2
 
 
